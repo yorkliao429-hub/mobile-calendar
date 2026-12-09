@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ef">
+<meta name="color-scheme" content="light">
+<title>日历</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg></span>日历</div>
+    <button class="today-button" id="todayButton" type="button">今天</button>
+  </header>
+  <section id="monthView" aria-label="月历">
+    <div class="month-header">
+      <div><p class="eyebrow">月 视 图</p><h1 id="monthTitle" class="month-title" aria-live="polite">八月</h1><p id="monthSubtitle" class="month-subtitle">31 天</p></div>
+      <div class="nav">
+        <button type="button" class="arrow" id="prevMonth" aria-label="上一个月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+        <button type="button" class="arrow" id="nextMonth" aria-label="下一个月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="card calendar-card">
+      <div class="weekdays" aria-hidden="true"><span class="weekday weekend-label">日</span><span class="weekday">一</span><span class="weekday">二</span><span class="weekday">三</span><span class="weekday">四</span><span class="weekday">五</span><span class="weekday weekend-label">六</span></div>
+      <div class="dates" id="dates" aria-label="选择日期"></div>
+      <div class="calendar-footer"><span class="legend"><span class="legend-dot" aria-hidden="true"></span>今天 · 8月30日</span><span>点击日期查看详情</span></div>
+    </div>
+    <p class="hint">左右滑动或点击箭头切换月份</p>
+  </section>
+  <section id="dayView" aria-label="日期详情" hidden>
+    <button type="button" class="back" id="backButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>返回月历</button>
+    <article id="detailCard" class="card detail-card">
+      <div class="detail-heading"><div><p class="detail-month" id="detailMonth"></p><h1 class="detail-number" id="detailNumber" tabindex="-1"></h1><p class="detail-weekday" id="detailWeekday"></p></div><span class="today-tag" id="todayTag" hidden>今天</span></div>
+      <div class="note-area"><label for="memo">当日备忘</label><textarea id="memo" rows="4" maxlength="10000" placeholder="记录这一天的计划或想法…"></textarea><p class="note-status" id="memoStatus" aria-live="polite"></p></div>
+    </article>
+    <nav class="detail-nav" aria-label="切换日期"><button id="prevDay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>前一天</button><button id="nextDay" type="button">后一天<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></nav>
+  </section>
+  <noscript>请启用浏览器的 JavaScript 以使用交互日历。</noscript>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
